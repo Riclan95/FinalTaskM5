@@ -1,0 +1,55 @@
+package strategy;
+
+import model.Book;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+
+public class OnlyEvenYearSortDecorator extends SortStrategy {
+    SortStrategy sortStrategy;
+
+    OnlyEvenYearSortDecorator(SortStrategy sortStrategy) {
+        if (sortStrategy != null) {
+            this.sortStrategy = sortStrategy;
+            this.sortStrategy.setComparator(new YearComparator());
+        } else {
+            this.sortStrategy = new MergeSort(new YearComparator());
+        }
+    }
+
+    @Override
+    public List<Book> sort(List<Book> books) {
+        HashMap<Integer, Book> oddBooks = new HashMap<>();
+        ArrayList<Book> evenBooks = new ArrayList<>();
+
+        for (int i = 0; i < books.size(); ++i) {
+            if (books.get(i).getYear() % 2 == 0) {
+                evenBooks.add(books.get(i));
+            } else {
+                oddBooks.put(i, books.get(i));
+            }
+        }
+
+        List<Book> sortedEvenBooks = sortStrategy.sort(evenBooks);
+
+        return mergeResult(oddBooks, sortedEvenBooks);
+    }
+
+    private List<Book> mergeResult(HashMap<Integer, Book> oddBooks, List<Book> sortedEvenBooks) {
+        List<Book> result = new ArrayList<>();
+        int evenBookIndex = 0;
+
+        for (int i = 0; i < oddBooks.size() + sortedEvenBooks.size(); ++i) {
+            Book oddBook = oddBooks.get(i);
+            if (oddBook != null) {
+                result.add(oddBook);
+            } else {
+                result.add(sortedEvenBooks.get(evenBookIndex));
+                ++evenBookIndex;
+            }
+        }
+
+        return result;
+    }
+}

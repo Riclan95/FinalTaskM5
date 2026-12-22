@@ -6,9 +6,13 @@ import java.util.Comparator;
 import java.util.List;
 
 public class MergeSort extends SortStrategy {
-    public MergeSort() {
-        this.comparator = new BookComparator();
+    public MergeSort(Comparator<Book> comparator) {
+        if (comparator != null) {
+            this.comparator = comparator;
+        }
     }
+
+    public MergeSort() {}
 
     @Override
     public List<Book> sort(List<Book> books) {

@@ -3,7 +3,7 @@ package strategy;
 import model.Book;
 import java.util.Comparator;
 
-public class BookComparator implements Comparator<Book> {
+public class YearComparator implements Comparator<Book> {
 
     @Override
     public int compare(Book b1, Book b2) {

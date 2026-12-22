@@ -6,9 +6,13 @@ import java.util.Comparator;
 import java.util.List;
 
 public class BubbleSort extends SortStrategy {
-    public BubbleSort() {
-        this.comparator = new BookComparator();
+    public BubbleSort(Comparator<Book> comparator) {
+        if (comparator != null) {
+            this.comparator = comparator;
+        }
     }
+
+    public BubbleSort() {}
 
     @Override
     public List<Book> sort(List<Book> books) {

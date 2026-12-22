@@ -49,9 +49,16 @@ public class InsertionSortTest extends TestCase {
                 .year(1934)
                 .build();
 
-        List<Book> expected = List.of(book2, book5, book4, book7, book1, book6, book3);
-        List<Book> actual = new InsertionSort().sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        List<Book> byYearExpected = List.of(book2, book5, book4, book7, book1, book6, book3);
+        List<Book> byYearActual = new InsertionSort(new YearComparator()).sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        Assert.assertEquals(byYearExpected, byYearActual);
 
-        Assert.assertEquals(expected, actual);
+        List<Book> byAuthorExpected = List.of(book7, book4, book1, book6, book3, book2, book5);
+        List<Book> byAuthorActual = new InsertionSort(new AuthorComparator()).sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        Assert.assertEquals(byAuthorExpected, byAuthorActual);
+
+        List<Book> byTitleExpected = List.of(book2, book3, book4, book6, book7, book1, book5);
+        List<Book> byTitleActual = new InsertionSort(new TitleComparator()).sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        Assert.assertEquals(byTitleExpected, byTitleActual);
     }
 }
