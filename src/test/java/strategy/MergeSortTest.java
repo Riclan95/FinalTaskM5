@@ -4,6 +4,8 @@ import junit.framework.TestCase;
 import model.Book;
 import org.junit.Assert;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class MergeSortTest extends TestCase {
@@ -49,16 +51,26 @@ public class MergeSortTest extends TestCase {
                 .year(1934)
                 .build();
 
-        List<Book> byYearExpected = List.of(book2, book5, book4, book7, book1, book6, book3);
-        List<Book> byYearActual = new MergeSort(new YearComparator()).sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        Book book8 = null;
+
+        List<Book> byYearExpected = Arrays.asList(book8, book2, book5, book4, book7, book1, book6, book3);
+        List<Book> byYearActual = new MergeSort(new YearComparator()).sort(Arrays.asList(book1, book2, book3, book4, book5, book6, book7, book8));
         Assert.assertEquals(byYearExpected, byYearActual);
 
-        List<Book> byAuthorExpected = List.of(book7, book4, book1, book6, book3, book2, book5);
-        List<Book> byAuthorActual = new MergeSort(new AuthorComparator()).sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        List<Book> byAuthorExpected = Arrays.asList(book8, book7, book4, book1, book6, book3, book2, book5);
+        List<Book> byAuthorActual = new MergeSort(new AuthorComparator()).sort(Arrays.asList(book1, book2, book3, book4, book5, book6, book7, book8));
         Assert.assertEquals(byAuthorExpected, byAuthorActual);
 
-        List<Book> byTitleExpected = List.of(book2, book3, book4, book6, book7, book1, book5);
-        List<Book> byTitleActual = new MergeSort(new TitleComparator()).sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        List<Book> byTitleExpected = Arrays.asList(book8, book2, book3, book4, book6, book7, book1, book5);
+        List<Book> byTitleActual = new MergeSort(new TitleComparator()).sort(Arrays.asList(book1, book2, book3, book4, book5, book6, book7, book8));
         Assert.assertEquals(byTitleExpected, byTitleActual);
+
+        List<Book> nullListExpected = Collections.emptyList();
+        List<Book> nullListActual = new MergeSort().sort(null);
+        Assert.assertEquals(nullListExpected, nullListActual);
+
+        List<Book> emptyListExpected = Collections.emptyList();
+        List<Book> emptyListActual = new MergeSort().sort(Collections.emptyList());
+        Assert.assertEquals(emptyListExpected, emptyListActual);
     }
 }

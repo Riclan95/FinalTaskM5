@@ -2,6 +2,7 @@ package strategy;
 
 import model.Book;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -16,10 +17,10 @@ public class MergeSort extends SortStrategy {
 
     @Override
     public List<Book> sort(List<Book> books) {
-        Book[] buffer1 = books.toArray(new Book[0]);
-        Book[] buffer2 = new Book[books.size()];
-        Book[] result = mergeSort(buffer1, buffer2, 0, books.size());
-        return List.of(result);
+        Book[] buffer1 = books != null ? books.toArray(new Book[0]) : new Book[0];
+        Book[] buffer2 = books != null ? new Book[books.size()] : new Book[0];
+        Book[] result = mergeSort(buffer1, buffer2, 0, books != null ? books.size() : 0);
+        return Arrays.asList(result);
     }
 
     private Book[] mergeSort(Book[] buffer1, Book[] buffer2, int startIndex, int endIndex) {
