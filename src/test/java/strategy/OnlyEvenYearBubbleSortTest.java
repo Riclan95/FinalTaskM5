@@ -4,6 +4,8 @@ import junit.framework.TestCase;
 import model.Book;
 import org.junit.Assert;
 
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class OnlyEvenYearBubbleSortTest extends TestCase {
@@ -48,9 +50,18 @@ public class OnlyEvenYearBubbleSortTest extends TestCase {
                 .year(1934)
                 .build();
 
-        List<Book> expected = List.of(book2, book7, book3, book4, book5, book1, book6);
-        List<Book> actual = new OnlyEvenYearSortDecorator(new BubbleSort()).sort(List.of(book1, book2, book3, book4, book5, book6, book7));
+        Book book8 = null;
 
+        List<Book> expected = Arrays.asList(book8, book2, book3, book4, book5, book7, book1, book6);
+        List<Book> actual = new OnlyEvenYearSortDecorator(new BubbleSort()).sort(Arrays.asList(book1, book2, book3, book4, book5, book6, book7, book8));
         Assert.assertEquals(expected, actual);
+
+        List<Book> nullListExpected = Collections.emptyList();
+        List<Book> nullListActual = new OnlyEvenYearSortDecorator(new BubbleSort()).sort(null);
+        Assert.assertEquals(nullListExpected, nullListActual);
+
+        List<Book> emptyListExpected = Collections.emptyList();
+        List<Book> emptyListActual = new OnlyEvenYearSortDecorator(new BubbleSort()).sort(Collections.emptyList());
+        Assert.assertEquals(emptyListExpected, emptyListActual);
     }
 }

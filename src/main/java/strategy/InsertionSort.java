@@ -2,6 +2,7 @@ package strategy;
 
 import model.Book;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -20,7 +21,7 @@ public class InsertionSort extends SortStrategy {
     }
 
     private List<Book> insertionSort(List<Book> list) {
-        Book[] items = list.toArray(new Book[0]);
+        Book[] items = list != null ? list.toArray(new Book[0]) : new Book[0];
 
         int j;
         for (int i = 1; i < items.length; i++) {
@@ -31,6 +32,6 @@ public class InsertionSort extends SortStrategy {
             items[j] = swap;
         }
 
-        return List.of(items);
+        return Arrays.asList(items);
     }
 }

@@ -23,11 +23,13 @@ public class OnlyEvenYearSortDecorator extends SortStrategy {
         HashMap<Integer, Book> oddBooks = new HashMap<>();
         ArrayList<Book> evenBooks = new ArrayList<>();
 
-        for (int i = 0; i < books.size(); ++i) {
-            if (books.get(i).getYear() % 2 == 0) {
-                evenBooks.add(books.get(i));
-            } else {
-                oddBooks.put(i, books.get(i));
+        if (books != null) {
+            for (int i = 0; i < books.size(); ++i) {
+                if (books.get(i) == null || books.get(i).getYear() % 2 == 0) {
+                    evenBooks.add(books.get(i));
+                } else {
+                    oddBooks.put(i, books.get(i));
+                }
             }
         }
 

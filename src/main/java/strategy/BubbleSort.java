@@ -2,6 +2,7 @@ package strategy;
 
 import model.Book;
 
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 
@@ -20,7 +21,7 @@ public class BubbleSort extends SortStrategy {
     }
 
     private List<Book> bubbleSort(List<Book> list) {
-        Book[] items = list.toArray(new Book[0]);
+        Book[] items = list != null ? list.toArray(new Book[0]) : new Book[0];
         boolean needIteration = true;
 
         while (needIteration) {
@@ -32,7 +33,7 @@ public class BubbleSort extends SortStrategy {
                 }
             }
         }
-        return List.of(items);
+        return Arrays.asList(items);
     }
 
     private void swap(Book[] list, int left, int right) {
