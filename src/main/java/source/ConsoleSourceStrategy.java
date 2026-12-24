@@ -1,9 +1,11 @@
 package source;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
+import customList.CustomBookList;
 import model.Book;
 
 /**
@@ -27,37 +29,36 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
     @Override
     public List<Book> createCollection(int size) {
         if (size < 0) {
-            throw new IllegalArgumentException("Размер списка не может быть отрицательным");
+            throw new IllegalArgumentException("Размер списка не может быть отрицательным.");
         }
 
-        List<Book> books = new ArrayList<>(size);
+        return IntStream.range(0, size)
+                .mapToObj(this::createBook)
+                .collect(Collectors.toCollection(CustomBookList::new));
+    }
 
-        for (int i = 0; i < size; i++) {
-            System.out.println("\nКнига №" + (i + 1));
+    private Book createBook(int bookNumber) {
+        while (true) {
+            try {
+                System.out.println("Книга №" + bookNumber + "\nНазвание: ");
+                String title = scanner.nextLine();
 
-            while (true) {
-                try {
-                    System.out.print("Название: ");
-                    String title = scanner.nextLine();
+                System.out.println("Автор: ");
+                String author = scanner.nextLine();
 
-                    System.out.print("Автор: ");
-                    String author = scanner.nextLine();
-                    int year = Integer.parseInt(scanner.nextLine().trim());
+                System.out.println("Год: ");
+                int year = Integer.parseInt(scanner.nextLine().trim());
 
-                    Book book = new Book.BookBuilder()
+                return new Book.BookBuilder()
                         .title(title)
                         .author(author)
                         .year(year)
                         .build();
-
-                    books.add(book);
-                    break;
-                } catch (IllegalArgumentException e) {
-                    System.out.println("Некорректные данные. Попробуйте ещё раз.");
-                }
+            } catch (NumberFormatException e) {
+                System.err.println("Указан некорректный год. Попробуйте ещё раз.");
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage() + " Попробуйте ещё раз.");
             }
         }
-
-        return books;
     }
 }

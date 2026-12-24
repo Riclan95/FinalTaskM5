@@ -3,7 +3,10 @@ package source;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
+import customList.CustomBookList;
 import model.Book;
 
 /**
@@ -13,28 +16,28 @@ import model.Book;
  */
 public class RandomSourceStrategy implements DataSourceStrategy {
     private static final String[] TITLES = {
-        "Чистый код",
-        "Чистая архитектура",
-        "Совершенный код",
-        "Рефакторинг",
-        "Паттерны проектирования",
-        "Java. Эффективное программирование",
-        "Искусство программирования",
-        "Алгоритмы. Построение и анализ",
-        "Программист-прагматик",
-        "Мифический человеко-месяц"
+            "Чистый код",
+            "Чистая архитектура",
+            "Совершенный код",
+            "Рефакторинг",
+            "Паттерны проектирования",
+            "Java. Эффективное программирование",
+            "Искусство программирования",
+            "Алгоритмы. Построение и анализ",
+            "Программист-прагматик",
+            "Мифический человеко-месяц"
     };
     private static final String[] AUTHORS = {
-        "Роберт Мартин",
-        "Мартин Фаулер",
-        "Джошуа Блох",
-        "Эрих Гамма",
-        "Ральф Джонсон",
-        "Стив Макконнелл",
-        "Дональд Кнут",
-        "Эрик Эванс",
-        "Кент Бек",
-        "Фредерик Брукс"
+            "Роберт Мартин",
+            "Мартин Фаулер",
+            "Джошуа Блох",
+            "Эрих Гамма",
+            "Ральф Джонсон",
+            "Стив Макконнелл",
+            "Дональд Кнут",
+            "Эрик Эванс",
+            "Кент Бек",
+            "Фредерик Брукс"
     };
 
     private static final int MIN_YEAR = 1990;
@@ -52,22 +55,24 @@ public class RandomSourceStrategy implements DataSourceStrategy {
         if (size < 0) {
             throw new IllegalArgumentException("Размер коллекции не может быть отрицательным");
         }
+        return IntStream.range(0, size)
+                .mapToObj(i -> new Book.BookBuilder()
+                        .title(getRandomTitle())
+                        .author(getRandomAuthor())
+                        .year(getRandomYear())
+                        .build())
+                .collect(Collectors.toCollection(CustomBookList::new));
+    }
 
-        List<Book> books = new ArrayList<>(size);
+    private String getRandomAuthor() {
+        return AUTHORS[random.nextInt(AUTHORS.length)];
+    }
 
-        for (int i = 0; i < size; i++) {
-            String title = TITLES[random.nextInt(TITLES.length)];
-            String author = AUTHORS[random.nextInt(AUTHORS.length)];
-            int year = random.nextInt(MIN_YEAR, MAX_YEAR + 1);
+    private String getRandomTitle() {
+        return TITLES[random.nextInt(TITLES.length)];
+    }
 
-            Book book = new Book.BookBuilder()
-                .title(title)
-                .author(author)
-                .year(year)
-                .build();
-            books.add(book);
-        }
-
-        return books;
+    private int getRandomYear() {
+        return random.nextInt(MIN_YEAR, MAX_YEAR + 1);
     }
 }
