@@ -32,13 +32,19 @@ public class Book implements Serializable {
         private int year = 0;
 
         public BookBuilder title(String title) {
+            if (title.isBlank()) {
+                throw new IllegalArgumentException("Название не может быть пустым.");
+            }
             this.title = title;
             return this;
         }
 
         public BookBuilder author(String author) {
+            if (author.isBlank()) {
+                throw new IllegalArgumentException("Поле автора не может быть пустым.");
+            }
             if (!author.matches("^[a-zA-Zа-яА-ЯёЁ ]+$")) {
-                throw new IllegalArgumentException("Не корректное имя автора, в имени присутствуют цифры либо знаки пунктуации");
+                throw new IllegalArgumentException("Некорректное имя автора, в имени присутствуют цифры либо знаки пунктуации.");
             }
             this.author = author;
             return this;
@@ -46,9 +52,9 @@ public class Book implements Serializable {
 
         public BookBuilder year(int year) {
             if (year < 0) {
-                throw new IllegalArgumentException("Год создания не может быть отрицательным");
+                throw new IllegalArgumentException("Год создания не может быть отрицательным.");
             } else if (year > LocalDate.now().getYear()) {
-                throw new IllegalArgumentException("Год создания не может быть больше текущего");
+                throw new IllegalArgumentException("Год создания не может быть больше текущего.");
             }
             this.year = year;
             return this;
