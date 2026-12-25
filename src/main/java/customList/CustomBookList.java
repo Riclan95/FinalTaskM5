@@ -38,4 +38,19 @@ public class CustomBookList extends AbstractList<Book> {
         books[size++] = book;
         return true;
     }
+
+    @Override
+    public Book remove(int index) {
+        if(index < 0 || index >= size){
+            throw new IndexOutOfBoundsException();
+        }
+        Book book = books[index];
+
+        for(int i = index; i < size - 1; i++){
+            books[i] = books[i + 1];
+        }
+        books[size--] = null;
+
+        return book;
+    }
 }
