@@ -1,9 +1,11 @@
 package source;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
+import customList.CustomBookList;
 import model.Book;
 
 /**
@@ -13,7 +15,15 @@ import model.Book;
  * Некорректные данные вызывают повторный запрос ввода данных.
  */
 public class ConsoleSourceStrategy implements DataSourceStrategy {
-    private static final Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner;
+
+    public ConsoleSourceStrategy() {
+        this.scanner = new Scanner(System.in);
+    }
+
+    public ConsoleSourceStrategy(Scanner scanner) {
+        this.scanner = scanner;
+    }
 
     @Override
     public String getName() {
@@ -23,47 +33,43 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
     @Override
     public List<Book> createCollection(int size) {
         if (size < 0) {
-            throw new IllegalArgumentException("Размер списка не может быть отрицательным");
+            throw new IllegalArgumentException("Размер списка не может быть отрицательным.");
         }
 
-        List<Book> books = new ArrayList<>(size);
+        return IntStream.range(0, size)
+                .mapToObj(this::createBook)
+                .collect(Collectors.toCollection(CustomBookList::new));
+    }
 
-        for (int i = 0; i < size; i++) {
-            System.out.println("\nКнига №" + (i + 1));
+    private Book createBook(int bookNumber) {
+        while (true) {
+            try {
+                System.out.println("Книга № " + bookNumber + "\nНазвание: ");
+                String title = scanner.nextLine();
 
-            while (true) {
-                try {
-                    System.out.print("Название: ");
-                    String title = scanner.nextLine();
+                System.out.println("Автор: ");
+                String author = scanner.nextLine();
 
-                    System.out.print("Автор: ");
-                    String author = scanner.nextLine();
+                System.out.print("Год издания: ");
+                int year = Integer.parseInt(scanner.nextLine().trim());
 
-                    System.out.print("Год издания: ");
-                    int year = Integer.parseInt(scanner.nextLine().trim());
-
-                    Book book = new Book.BookBuilder()
+                return new Book.BookBuilder()
                         .title(title)
                         .author(author)
                         .year(year)
                         .build();
 
-                    books.add(book);
-                    break;
-                } catch (NumberFormatException e) {
-                    System.out.println("Некорректный формат года. Попробуйте ещё раз.");
-                } catch (IllegalArgumentException e) {
-                    var error = "Строка " + (i + 1) + ": ";
-                    if (e.getMessage() == null) {
-                        error += "Некорректные данные. Попробуйте ещё раз.";
-                    } else {
-                        error += e.getMessage();
-                    }
-                    System.out.println(error);
+            } catch (NumberFormatException e) {
+                System.out.println("Некорректный формат года. Попробуйте ещё раз.");
+            } catch (IllegalArgumentException e) {
+                var error = "Строка " + (bookNumber + 1) + ": ";
+                if (e.getMessage() == null) {
+                    error += "Некорректные данные. Попробуйте ещё раз.";
+                } else {
+                    error += e.getMessage();
                 }
+                System.out.println(error);
             }
         }
-
-        return books;
     }
 }
