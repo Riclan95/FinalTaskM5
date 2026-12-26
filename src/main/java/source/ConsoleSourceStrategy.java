@@ -17,6 +17,10 @@ import model.Book;
 public class ConsoleSourceStrategy implements DataSourceStrategy {
     private final Scanner scanner;
 
+    public ConsoleSourceStrategy() {
+        this.scanner = new Scanner(System.in);
+    }
+
     public ConsoleSourceStrategy(Scanner scanner) {
         this.scanner = scanner;
     }
@@ -32,7 +36,7 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
             throw new IllegalArgumentException("Размер списка не может быть отрицательным.");
         }
 
-        return IntStream.range(0, size)
+        return IntStream.range(1, size + 1)
                 .mapToObj(this::createBook)
                 .collect(Collectors.toCollection(CustomBookList::new));
     }
@@ -40,7 +44,7 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
     private Book createBook(int bookNumber) {
         while (true) {
             try {
-                System.out.println("Книга №" + bookNumber + "\nНазвание: ");
+                System.out.println("Книга № " + bookNumber + "\nНазвание: ");
                 String title = scanner.nextLine();
 
                 System.out.println("Автор: ");

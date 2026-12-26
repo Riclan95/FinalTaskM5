@@ -25,6 +25,9 @@ public class FileSourceStrategy implements DataSourceStrategy {
     private final Path filePath;
 
     public FileSourceStrategy(Path filePath) {
+        if (filePath == null) {
+            throw new NullPointerException("null filePath");
+        }
         this.filePath = filePath;
     }
 
