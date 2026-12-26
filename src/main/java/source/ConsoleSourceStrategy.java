@@ -36,7 +36,7 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
             throw new IllegalArgumentException("Размер списка не может быть отрицательным.");
         }
 
-        return IntStream.range(1, size + 1)
+        return IntStream.range(0, size)
                 .mapToObj(this::createBook)
                 .collect(Collectors.toCollection(CustomBookList::new));
     }
@@ -50,7 +50,7 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
                 System.out.println("Автор: ");
                 String author = scanner.nextLine();
 
-                System.out.println("Год: ");
+                System.out.print("Год издания: ");
                 int year = Integer.parseInt(scanner.nextLine().trim());
 
                 return new Book.BookBuilder()
@@ -58,10 +58,17 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
                         .author(author)
                         .year(year)
                         .build();
+
             } catch (NumberFormatException e) {
-                System.err.println("Указан некорректный год. Попробуйте ещё раз.");
+                System.out.println("Некорректный формат года. Попробуйте ещё раз.");
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage() + " Попробуйте ещё раз.");
+                var error = "Строка " + (bookNumber + 1) + ": ";
+                if (e.getMessage() == null) {
+                    error += "Некорректные данные. Попробуйте ещё раз.";
+                } else {
+                    error += e.getMessage();
+                }
+                System.out.println(error);
             }
         }
     }
