@@ -13,11 +13,7 @@ import model.Book;
  * Некорректные данные вызывают повторный запрос ввода данных.
  */
 public class ConsoleSourceStrategy implements DataSourceStrategy {
-    private final Scanner scanner;
-
-    public ConsoleSourceStrategy(Scanner scanner) {
-        this.scanner = scanner;
-    }
+    private static final Scanner scanner = new Scanner(System.in);
 
     @Override
     public String getName() {
@@ -42,6 +38,8 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
 
                     System.out.print("Автор: ");
                     String author = scanner.nextLine();
+
+                    System.out.print("Год издания: ");
                     int year = Integer.parseInt(scanner.nextLine().trim());
 
                     Book book = new Book.BookBuilder()
@@ -52,8 +50,16 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
 
                     books.add(book);
                     break;
+                } catch (NumberFormatException e) {
+                    System.out.println("Некорректный формат года. Попробуйте ещё раз.");
                 } catch (IllegalArgumentException e) {
-                    System.out.println("Некорректные данные. Попробуйте ещё раз.");
+                    var error = "Строка " + (i + 1) + ": ";
+                    if (e.getMessage() == null) {
+                        error += "Некорректные данные. Попробуйте ещё раз.";
+                    } else {
+                        error += e.getMessage();
+                    }
+                    System.out.println(error);
                 }
             }
         }

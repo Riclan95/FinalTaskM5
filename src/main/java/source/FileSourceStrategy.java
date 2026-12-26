@@ -57,31 +57,45 @@ public class FileSourceStrategy implements DataSourceStrategy {
                     continue;
                 }
 
-                try {
-                    String[] fields = line.split(";");
-                    if (fields.length != 3) {
-                        throw new IllegalArgumentException("Неверный формат данных");
-                    }
-
-                    String title = fields[0].trim();
-                    String author = fields[1].trim();
-                    int year = Integer.parseInt(fields[2].trim());
-
-                    Book book = new Book.BookBuilder()
-                        .title(title)
-                        .author(author)
-                        .year(year)
-                        .build();
-
-                    books.add(book);
-                } catch (IllegalArgumentException e) {
-                    throw new IllegalArgumentException("Ошибка чтения данных");
-                }
+                var book = parseStringToBook(line, i);
+                books.add(book);
             }
         } catch (IOException e) {
             throw new UncheckedIOException("Не удалось прочитать файл.", e);
+        } catch (Exception e) {
+            throw e;
         }
 
         return books;
+    }
+
+    private Book parseStringToBook(String line, int lineNumber) {
+        try {
+            String[] fields = line.split(";");
+            if (fields.length != 3) {
+                throw new IllegalArgumentException("Неверный формат данных");
+            }
+            
+            String title = fields[0].trim();
+            String author = fields[1].trim();
+            int year = Integer.parseInt(fields[2].trim());
+            
+            Book book = new Book.BookBuilder()
+                .title(title)
+                .author(author)
+                .year(year)
+                .build();
+            return book;
+        } catch (NumberFormatException e) {
+            throw new NumberFormatException("Некорректный формат года в строке " + lineNumber);
+        } catch (IllegalArgumentException e) {
+            var error = "Строка " + lineNumber + ": ";
+            if (e.getMessage() == null) {
+                error += "Некорректные данные. Попробуйте ещё раз.";
+            } else {
+                error += e.getMessage();
+            }
+            throw new IllegalArgumentException(error);
+        }
     }
 }
