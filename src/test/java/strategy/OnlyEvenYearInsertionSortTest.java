@@ -2,7 +2,7 @@ package strategy;
 
 import junit.framework.TestCase;
 import model.Book;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -55,14 +55,14 @@ public class OnlyEvenYearInsertionSortTest extends TestCase {
 
         List<Book> expected = Arrays.asList(book8, book2, book3, book4, book5, book7, book1, book6);
         List<Book> actual = new OnlyEvenYearSortDecorator(new InsertionSort()).sort(Arrays.asList(book1, book2, book3, book4, book5, book6, book7, book8));
-        Assert.assertEquals(expected, actual);
+        Assertions.assertEquals(expected, actual);
 
         List<Book> nullListExpected = Collections.emptyList();
         List<Book> nullListActual = new OnlyEvenYearSortDecorator(new InsertionSort()).sort(null);
-        Assert.assertEquals(nullListExpected, nullListActual);
+        Assertions.assertEquals(nullListExpected, nullListActual);
 
         List<Book> emptyListExpected = Collections.emptyList();
         List<Book> emptyListActual = new OnlyEvenYearSortDecorator(new InsertionSort()).sort(Collections.emptyList());
-        Assert.assertEquals(emptyListExpected, emptyListActual);
+        Assertions.assertEquals(emptyListExpected, emptyListActual);
     }
 }
