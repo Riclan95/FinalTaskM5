@@ -39,10 +39,11 @@ public class OnlyEvenYearSortDecorator extends SortStrategy {
     }
 
     private List<Book> mergeResult(HashMap<Integer, Book> oddBooks, List<Book> sortedEvenBooks) {
-        List<Book> result = new ArrayList<>();
+        int resultLength = oddBooks.size() + sortedEvenBooks.size();
+        List<Book> result = new ArrayList<>(resultLength);
         int evenBookIndex = 0;
 
-        for (int i = 0; i < oddBooks.size() + sortedEvenBooks.size(); ++i) {
+        for (int i = 0; i < resultLength; ++i) {
             Book oddBook = oddBooks.get(i);
             if (oddBook != null) {
                 result.add(oddBook);
