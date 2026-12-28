@@ -44,10 +44,10 @@ public class BooksExporter {
                 
                 List<String> booksInfo = new ArrayList();
                 books.forEach(b -> booksInfo.add(
-                        String.join(", ",
-                                "\"" + b.getTitle() + "\"",
+                        String.join("; ",
+                                b.getTitle(),
                                 b.getAuthor(),
-                                Integer.toString(b.getYear()) + " year")));
+                                Integer.toString(b.getYear()))));
                 Path success = Files.write(filePath, booksInfo, StandardCharsets.UTF_8);
                 System.out.println(success);
                 return true;
