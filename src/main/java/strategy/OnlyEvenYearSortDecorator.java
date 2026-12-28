@@ -9,7 +9,7 @@ import java.util.List;
 public class OnlyEvenYearSortDecorator extends SortStrategy {
     SortStrategy sortStrategy;
 
-    OnlyEvenYearSortDecorator(SortStrategy sortStrategy) {
+    public OnlyEvenYearSortDecorator(SortStrategy sortStrategy) {
         if (sortStrategy != null) {
             this.sortStrategy = sortStrategy;
             this.sortStrategy.setComparator(new YearComparator());
