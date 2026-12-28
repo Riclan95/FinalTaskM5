@@ -77,8 +77,8 @@ class BooksExporterTest {
         Assertions.assertTrue(Files.exists(expectedFile));
         Assertions.assertEquals(
                 List.of(
-                        "\"The Postman Always Rings Twice\", James Mallahan Cain, 1934 year",
-                        "\"Fahrenheit 451\", Ray Bradbury, 1953 year"
+                        "The Postman Always Rings Twice;James Mallahan Cain;1934",
+                        "Fahrenheit 451;Ray Bradbury;1953"
                 ),
                 Files.readAllLines(expectedFile, StandardCharsets.UTF_8)
         );
@@ -129,7 +129,7 @@ class BooksExporterTest {
         Assertions.assertTrue(fileName.endsWith(".txt"));
 
         Assertions.assertEquals(
-                List.of("\"The Postman Always Rings Twice\", James Mallahan Cain, 1934 year"),
+                List.of("The Postman Always Rings Twice;James Mallahan Cain;1934"),
                 Files.readAllLines(exported, StandardCharsets.UTF_8)
         );
     }
