@@ -45,11 +45,7 @@ public class BooksExporter {
             //      \ / : * ? " < > |
 
             List<String> booksInfo = new ArrayList<>();
-            books.forEach(b -> booksInfo.add(
-                    String.join(", ",
-                            "\"" + b.getTitle() + "\"",
-                            b.getAuthor(),
-                            Integer.toString(b.getYear()) + " year")));
+            books.forEach(b -> booksInfo.add(parseBookToString(b)));
             Path success = Files.write(filePath, booksInfo, StandardCharsets.UTF_8);
             System.out.println(success);
             return true;
@@ -74,5 +70,14 @@ public class BooksExporter {
     
     private Path getDefaultPath() {
         return Paths.get(System.getProperty("user.home"), getDefaultFileName());
+    }
+
+    private String parseBookToString(Book book) {
+        return String.join(
+            ";",
+            book.getTitle(),
+            book.getAuthor(),
+            Integer.toString(book.getYear())
+        );
     }
 }
