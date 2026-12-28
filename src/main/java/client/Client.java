@@ -83,11 +83,15 @@ public class Client {
                 choiceSource = scanner.nextLine().trim();
                 switch (choiceSource) {
                     case "1":
-                        System.out.println("Введите расположение файла");
-                        context.setStrategy(new FileSourceStrategy(Path.of(scanner.nextLine().trim())));
-                        count= readInt("Введите размер читаемых строк из файла");
-                        this.listBooks = context.createCollection(count);
-                        System.out.println("Список загружен из файла");
+                        try {
+                            System.out.println("Введите расположение файла");
+                            context.setStrategy(new FileSourceStrategy(Path.of(scanner.nextLine().trim())));
+                            count = readInt("Введите размер читаемых строк из файла");
+                            this.listBooks = context.createCollection(count);
+                            System.out.println("Список загружен из файла");
+                        }catch (Exception ex){
+                            System.out.println("Ошибка загрузки из файла: "+ex.getMessage() );
+                        }
                         return;
                     case "2":
                         count = readInt("Введите размер массива");
