@@ -28,51 +28,56 @@ public class BooksExporter {
     }
     
     public boolean export(List<Book> books) {
-        while (true) {
-            try {
-                System.out.println("Введите путь для экспорта или нажмите Enter для применения настроек по умолчанию\n"
-                        + "(по умолчанию: " + getDefaultPath().toString() + "):");
-                String line = scanner.nextLine();
-                
-                Path filePath = line.isEmpty() 
-                        ? getDefaultPath() 
-                        : Paths.get(line.toLowerCase().endsWith(".txt") 
-                                ? line.trim()
-                                : line.trim().concat(".txt"));
-                System.out.println("File will be saved to " + filePath);
-                //      \ / : * ? " < > |
-                
-                List<String> booksInfo = new ArrayList();
-                books.forEach(b -> booksInfo.add(
-                        String.join("; ",
-                                b.getTitle(),
-                                b.getAuthor(),
-                                Integer.toString(b.getYear()))));
-                Path success = Files.write(filePath, booksInfo, StandardCharsets.UTF_8);
-                System.out.println(success);
-                return true;
-            } catch (NoSuchFileException e) {
-                throw new UncheckedIOException("Не удалось найти указанный путь к папке или файлу", e);
-            } catch (AccessDeniedException e) {
-                throw new UncheckedIOException("Не удалось получить доступ к папке или файлу", e);
-            } catch (InvalidPathException e) {
-                throw new IllegalArgumentException("Недопустимый символ в названии файла", e);
-            } catch (IOException ex) {
-                System.getLogger(BooksExporter.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-                break;
-            } 
-        }
+        try {
+            if (books.isEmpty()) {
+                throw new IllegalArgumentException("Нельзя экспортировать пустой список");
+            }
+            System.out.println("Введите путь для экспорта или нажмите Enter для применения настроек по умолчанию\n"
+                    + "(по умолчанию: " + getDefaultPath().toString() + "):");
+            String line = scanner.nextLine();
+
+            Path filePath = line.isEmpty() 
+                    ? getDefaultPath() 
+                    : Paths.get(line.toLowerCase().endsWith(".txt") 
+                            ? line.trim()
+                            : line.trim().concat(".txt"));
+            System.out.println("File will be saved to " + filePath);
+            //      \ / : * ? " < > |
+
+            List<String> booksInfo = new ArrayList<>();
+            books.forEach(b -> booksInfo.add(parseBookToString(b)));
+            Path success = Files.write(filePath, booksInfo, StandardCharsets.UTF_8);
+            System.out.println(success);
+            return true;
+        } catch (NoSuchFileException e) {
+            throw new UncheckedIOException("Не удалось найти указанный путь к папке или файлу", e);
+        } catch (AccessDeniedException e) {
+            throw new UncheckedIOException("Не удалось получить доступ к папке или файлу", e);
+        } catch (InvalidPathException e) {
+            throw new IllegalArgumentException("Недопустимый символ в названии файла", e);
+        } catch (IOException ex) {
+            System.getLogger(BooksExporter.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
+        } 
         return false;
     }
     
     private String getDefaultFileName() {
         return "export" +
                 LocalDateTime.now()
-                        .format(DateTimeFormatter.ofPattern(" dd-MM-YYYY HH-mm-ss")) +
+                        .format(DateTimeFormatter.ofPattern("_dd-MM-yyyy_HH-mm-ss")) +
                 ".txt";
     }
     
     private Path getDefaultPath() {
         return Paths.get(System.getProperty("user.home"), getDefaultFileName());
+    }
+
+    private String parseBookToString(Book book) {
+        return String.join(
+            ";",
+            book.getTitle(),
+            book.getAuthor(),
+            Integer.toString(book.getYear())
+        );
     }
 }
