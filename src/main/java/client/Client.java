@@ -9,6 +9,7 @@ import strategy.BubbleSort;
 import strategy.InsertionSort;
 import strategy.MergeSort;
 import strategy.SortStrategy;
+import booksCounter.MultiThreadCounter;
 
 public class Client {
 
@@ -35,6 +36,7 @@ public class Client {
                         "1. Выбрать источник списка (файл/вручную/рандом)\n" +
                         "2. Сортировать список\n" +
                         "3. Записать список в файл\n"+
+                        "4. Количество совпадений по книге в списке\n"+
                         "0. Выход");
                 choice = scanner.nextLine().trim();
 
@@ -49,6 +51,10 @@ public class Client {
                         break;
                     case "3":
                         exportToFile();
+                        choice = "";
+                        break;
+                    case "4":
+                        countBooksInList();
                         choice = "";
                         break;
                     case "0":
@@ -149,6 +155,41 @@ public class Client {
                 }
             }
     }
+
+    private void countBooksInList(){
+        if (listBooks == null || listBooks.isEmpty()) {
+            System.out.println("Сначала выберите источник списка (пункт 1)");
+            return;
+        }
+        var book = createBook();
+        MultiThreadCounter counter = new MultiThreadCounter(book,listBooks);
+        System.out.println(counter.count());
+    }
+
+    private Book createBook() {
+        while (true) {
+            System.out.println("Название книги: ");
+            String title = scanner.nextLine();
+
+            System.out.println("Автор: ");
+            String author = scanner.nextLine();
+
+            int year = readInt("Год издания: ");
+
+            try {
+                return new Book.BookBuilder()
+                        .title(title)
+                        .author(author)
+                        .year(year)
+                        .build();
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage() != null
+                        ? e.getMessage()
+                        : "Некорректные данные. Попробуйте ещё раз.");
+            }
+        }
+    }
+
 
     // чтение числа с повтором при ошибке
     private int readInt(String prompt) {
