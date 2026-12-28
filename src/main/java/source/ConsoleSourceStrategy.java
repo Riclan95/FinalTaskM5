@@ -44,7 +44,7 @@ public class ConsoleSourceStrategy implements DataSourceStrategy {
     private Book createBook(int bookNumber) {
         while (true) {
             try {
-                System.out.println("Книга № " + bookNumber + "\nНазвание: ");
+                System.out.println("Книга № " + (bookNumber + 1) + "\nНазвание: ");
                 String title = scanner.nextLine();
 
                 System.out.println("Автор: ");

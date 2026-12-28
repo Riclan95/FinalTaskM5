@@ -209,7 +209,7 @@ public class Client {
         }
         var book = createBook();
         MultiThreadCounter counter = new MultiThreadCounter(book,listBooks);
-        System.out.println(counter.count());
+        System.out.println("Количество книг с указанными данными: " + counter.count());
     }
 
     private Book createBook() {
