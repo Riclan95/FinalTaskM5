@@ -39,6 +39,15 @@ public class Book implements Serializable {
         return Objects.hash(title, author, year);
     }
 
+    @Override
+    public String toString() {
+        return "Book{" +
+                "title='" + title + '\'' +
+                ", author='" + author + '\'' +
+                ", year=" + year +
+                '}';
+    }
+
     public static class BookBuilder {
         private String title = "Untitled";
         private String author = "Unknown author";
